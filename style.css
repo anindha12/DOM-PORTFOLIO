@@ -1,0 +1,48 @@
+h1 {
+  transition: transform 0.2s ease;
+}
+
+h1:hover {
+  color: darkgray;
+  transform: translateY(-10px); 
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar container */
+.navbar {
+  background-color: #333;
+  overflow: hidden;
+  text-align: center; /* center the links container */
+}
+
+/* Navbar links */
+.navbar a {
+  display: inline-block; /* inline-block to respect text-align center */
+  color: white;
+  text-align: center;
+  padding: 14px 20px;
+  text-decoration: none;
+  transition: color 0.3s, border-bottom 0.3s;
+  border-bottom: 3px solid transparent;
+}
+
+/* Hover effect */
+.navbar a:hover {
+  color: #ffcc00;
+  border-bottom: 3px solid #ffcc00;
+}
+.projects iframe {
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  margin: 15px 0;
+  width: 100%;
+  max-width: 1000px;  /* increased from 700px */
+  height: 600px;      /* increased from 400px */
+}
+/* Body with dark grey background matching chatbox */
+
+  

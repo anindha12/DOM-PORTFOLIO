@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+    <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>My Portfolio</title>
+     <link rel="stylesheet" href="style.css">
+    </head>
+    <body bgcolor="lightgrey">
+        <h1 style="text-align: center;">About</h1>
+        <div class="navbar">
+    <a href="PF.html">Home</a>
+    <a href="index.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+ </ul> 
+</nav>
+<!-- CHATBOX START -->
+<div class="chatbox">
+  <div class="chat-header">Anindha</div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot" id="introMsg"></div>
+  </div>
+  <form class="chat-input" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Type your answer..." autocomplete="off" required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<style>
+  .chatbox {
+    background: #fff;
+    width: 350px;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 183, 3, 0.7);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 40px auto;
+    color: #1e1e1e;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  .chat-header {
+    background: #ffb703;
+    color: #1e1e1e;
+    padding: 15px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f9f9f9;
+    font-size: 1rem;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 300px;
+  }
+
+  .message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 15px;
+    word-wrap: break-word;
+    line-height: 1.3;
+  }
+
+  .bot {
+    background: #ffb703;
+    color: #1e1e1e;
+    align-self: flex-start;
+    box-shadow: 0 2px 6px rgba(255, 183, 3, 0.5);
+  }
+
+  .user {
+    background: #ddd;
+    color: #1e1e1e;
+    align-self: flex-end;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .chat-input {
+    display: flex;
+    border-top: 1px solid #ccc;
+    background: #fff;
+  }
+
+  .chat-input input {
+    flex: 1;
+    padding: 14px 15px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: #1e1e1e;
+    background: #f0f0f0;
+    border-radius: 0 0 0 12px;
+  }
+
+  .chat-input button {
+    background: #ffb703;
+    border: none;
+    color: #1e1e1e;
+    padding: 14px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0 0 12px 0;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .chat-input button:hover {
+    background: #e6a500;
+  }
+</style>
+
+<script>
+  const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+
+  let askedName = false;
+  let userName = '';
+
+  function typeText(element, text, speed = 30, callback) {
+    let index = 0;
+    element.textContent = '';
+    const typing = setInterval(() => {
+      element.textContent += text.charAt(index);
+      index++;
+      if (index >= text.length) {
+        clearInterval(typing);
+        if (callback) callback();
+      }
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, speed);
+  }
+
+  function typeBotMessage(text, callback) {
+    const msg = document.createElement('div');
+    msg.classList.add('message', 'bot');
+    chatMessages.appendChild(msg);
+    typeText(msg, text, 30, callback);
+  }
+
+  const introMsg = document.getElementById('introMsg');
+  typeText(introMsg, "Hi! I’m Anindha. What’s your name?");
+
+  chatForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    addMessage(text, 'user');
+
+    if (!askedName) {
+      userName = text;
+      askedName = true;
+      typeBotMessage(`Nice to meet you, ${userName}!`, () => {
+        typeBotMessage("I'm a web developer. What would you like to know about me?");
+      });
+    } else {
+      respondToQuestion(text);
+    }
+
+    chatInput.value = '';
+    chatInput.focus();
+  });
+
+  function addMessage(text, sender) {
+    const msg = document.createElement('div');
+    msg.classList.add('message', sender);
+    msg.textContent = text;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function respondToQuestion(question) {
+    const lower = question.toLowerCase();
+    let response = "I'm not sure how to answer that yet, but I'm still learning!";
+
+    if (lower.includes("how old")) {
+      response = "I'm 10 years old.";
+    } else if (lower.includes("skill")) {
+      response = "I know HTML, CSS, a bit of JavaScript, and I'm learning more every day!";
+    } else if (lower.includes("school")) {
+      response = "I go to Hello Kids Internatinal school sylhet and read in Grade-5!";
+    } else if (lower.includes("about yourself")) {
+      response = "I'm Anindha, a web developer who loves creating cool wbsites.'";
+    } else if (lower.includes("who are you")) {
+      response = "I'm Anindha, a web developer and your the guide for You.";
+    } else if (lower.includes("hobby") || lower.includes("hobbies")) {
+      response = "I enjoy coding, reading tech blogs, and playing video games when I get time!";
+    } else if (lower.includes("tips") && lower.includes("coding")) {
+      response = "Sure! Start small, practice every day, and try building projects. Debugging is just part of learning — don't give up!";
+    } else if (lower.includes("improve") && lower.includes("coding")) {
+      response = "Practice often, read others' code, and challenge yourself with small real-world projects!";
+    } else if (lower.includes("like coding")) {
+      response = "Absolutely! Coding is both fun and powerful. I love bringing ideas to life!";
+    }  else if (lower.includes("socials")) {
+      response = "I play roblox and my username is Ahfgjagd. I know the name is weird but its what is is. My discord is anindha .";
+    }
+    typeBotMessage(response);
+  }
+</script>
+<!-- CHATBOX END -->
+
